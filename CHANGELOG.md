@@ -1,6 +1,18 @@
 # Changelog
 
 
+## v0.3.8
+
+[compare changes](https://github.com/ahmedrangel/vuetracker-extension/compare/v0.3.7...v0.3.8)
+
+### 🏡 Chore
+
+- Update lint rules and ignore agent hooks ([08beb51](https://github.com/ahmedrangel/vuetracker-extension/commit/08beb51))
+
+### ❤️ Contributors
+
+- Ahmed Rangel ([@ahmedrangel](https://github.com/ahmedrangel))
+
 ## v0.3.7
 
 [compare changes](https://github.com/ahmedrangel/vuetracker-extension/compare/v0.3.6...v0.3.7)
