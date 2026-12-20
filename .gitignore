@@ -24,3 +24,5 @@ web-ext.config.ts
 *.njsproj
 *.sln
 *.sw?
+
+.github/modernize/.runtime/agent-hooks
