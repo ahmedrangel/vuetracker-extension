@@ -1,6 +1,22 @@
 # Changelog
 
 
+## v0.3.9
+
+[compare changes](https://github.com/ahmedrangel/vuetracker-extension/compare/v0.3.8...v0.3.9)
+
+### 🔥 Performance
+
+- **analyze:** Parallelize detection ([5c50e39](https://github.com/ahmedrangel/vuetracker-extension/commit/5c50e39))
+
+### 💅 Refactors
+
+- Use analyzer to detect Vue version ([54dc194](https://github.com/ahmedrangel/vuetracker-extension/commit/54dc194))
+
+### ❤️ Contributors
+
+- Ahmed Rangel ([@ahmedrangel](https://github.com/ahmedrangel))
+
 ## v0.3.8
 
 [compare changes](https://github.com/ahmedrangel/vuetracker-extension/compare/v0.3.7...v0.3.8)
