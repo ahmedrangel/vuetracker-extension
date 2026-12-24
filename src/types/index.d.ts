@@ -3,6 +3,7 @@ declare global {
   interface VueTrackerTechnology {
     slug: string;
     name: string;
+    icon: string | null;
     version?: string | null;
   }
   interface VueTrackerResponse {
@@ -11,8 +12,8 @@ declare global {
     framework: VueTrackerTechnology | null;
     frameworkModules: VueTrackerTechnology[];
     plugins: VueTrackerTechnology[];
-    ui: VueTrackerTechnology;
-    server?: VueTrackerTechnology;
+    ui: VueTrackerTechnology | null;
+    server?: VueTrackerTechnology | null;
     isStatic?: boolean;
     hasSSR: boolean;
     vueVersion?: string;

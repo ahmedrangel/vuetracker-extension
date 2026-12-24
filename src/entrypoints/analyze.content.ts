@@ -36,16 +36,20 @@ export default defineContentScript({
           context.headers[key] = value;
         }
       }
-      const plugins = (await getPlugins(context))?.sort((a, b) => a.name.localeCompare(b.name)) as VueTrackerTechnology[];
-      const ui = await getUI(context) as VueTrackerTechnology;
-      const { ssr } = await getVueMeta(context);
-      const server = await getServer(context) as VueTrackerTechnology;
+      const [vueMeta, framework, detectedPlugins, ui, server] = await Promise.all([
+        getVueMeta(context),
+        getFramework(context),
+        getPlugins(context),
+        getUI(context),
+        getServer(context)
+      ]);
+      const plugins = detectedPlugins.sort((a, b) => a.name.localeCompare(b.name)) as VueTrackerTechnology[];
 
       const infos: VueTrackerResponse = {
         url,
         hostname: hostname,
         vueVersion,
-        hasSSR: ssr, // default
+        hasSSR: vueMeta.ssr, // default
         isStatic: undefined, // default
         framework: null, // nuxt | gridsome | quasar | vuepress | iles
         frameworkModules: [],
@@ -54,7 +58,6 @@ export default defineContentScript({
         server
       };
 
-      const framework = await getFramework(context);
       // Get Nuxt modules if using Nuxt
       if (framework && framework.slug === "nuxtjs") {
         const [meta, modules] = await Promise.all([
