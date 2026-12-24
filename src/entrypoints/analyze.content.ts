@@ -1,5 +1,5 @@
 import { parseURL } from "ufo";
-import { getFramework, getNuxtMeta, getNuxtModules, getPlugins, getServer, getUI, getVueMeta, hasVue } from "vuetracker-analyzer/tools";
+import { getFramework, getNuxtMeta, getNuxtModules, getPlugins, getServer, getUI, getVueMeta, getVueVersion, hasVue } from "vuetracker-analyzer/tools";
 
 export default defineContentScript({
   matches: ["<all_urls>"],
@@ -25,7 +25,7 @@ export default defineContentScript({
       const url = window.location.href;
       const parsedURL = parseURL(url);
       const hostname = parsedURL.host;
-      const vueVersion = window.$nuxt?.$root?.constructor?.version || window.Vue?.version || [...document.querySelectorAll("*")].map((el) => el.__vue__?.$root?.constructor?.version || el?.__vue__?.$root?.$options?._base?.version || el.__vue_app__?.version).filter(Boolean)[0];
+      const vueVersion = await getVueVersion(context);
       if (!vueVersion) {
         vueTrackerConsole.info("Vue version not found, analysis cannot continue.");
         return;
